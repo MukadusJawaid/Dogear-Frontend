@@ -15,6 +15,7 @@ export function AuthField({
   type,
   placeholder,
   icon,
+  autoComplete,
   labelLink,
   toggle,
   registration,
@@ -41,9 +42,7 @@ export function AuthField({
           id={id}
           type={type === "password" && shown ? "text" : type}
           placeholder={placeholder}
-          autoComplete={
-            type === "password" ? "current-password" : type === "email" ? "email" : "name"
-          }
+          autoComplete={autoComplete}
           className="text-ink placeholder:text-ink-faint text-body-sm h-full w-full bg-transparent outline-none"
           {...registration}
         />

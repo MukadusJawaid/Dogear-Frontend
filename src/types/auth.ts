@@ -11,6 +11,8 @@ export type AuthFieldContent = {
   type: "text" | "email" | "password";
   placeholder: string;
   icon: "user" | "mail" | "lock";
+  /** HTML autocomplete token, e.g. "new-password" on sign-up, "current-password" on log in. */
+  autoComplete: "name" | "email" | "username" | "new-password" | "current-password";
   /** Small link on the label row, e.g. "Forgot password?". */
   labelLink?: { label: string; href: string };
   /** Labels for the show/hide password toggle. */
@@ -27,6 +29,8 @@ export type AuthContent = {
   strengthHint?: string;
   submitLabel: string;
   successMessage: string;
+  /** Shown when the form could not be submitted (server rejected it, or it is unreachable). */
+  errorMessage: string;
   divider?: string;
   googleLabel?: string;
   secondary?: { label: string; href: string };

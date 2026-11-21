@@ -9,7 +9,5 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./src/test/setup.ts"],
     globals: true,
-    // Lets `npm test` pass until the first test is written; remove once tests exist.
-    passWithNoTests: true,
   },
 });

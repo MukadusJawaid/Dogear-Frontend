@@ -19,7 +19,7 @@ Client feedback & approval tool for freelancers/agencies. Next.js 16 (App Router
 
 **Then verify:**
 7. Run `npm run typecheck && npm run lint && npm run build` and `npm test`. Report failures honestly — never claim a check passed that wasn't run.
-8. Tests: new logic gets unit tests (Vitest + Testing Library) covering the success path **and** edge cases (validation errors, empty data, disabled states). *No tests are written yet — add them with the next feature.*
+8. Tests: new logic gets unit tests (Vitest + Testing Library) covering the success path **and** edge cases (validation errors, empty data, disabled states). Existing tests: schemas, AuthForm, ContactForm, PlanSwitcher, FaqEntry (27 tests). Run `npm test` before every commit.
 9. Keep commits granular and logical (one concern per commit). Commit only when asked.
 10. Update this file if you change architecture, add a library or add a convention.
 
@@ -120,6 +120,8 @@ Tokens in `src/lib/motion.ts` (ease, spring, viewport). `MotionProvider` (in lay
 - Format with Prettier (`npm run format`, tailwind plugin sorts classes).
 - Custom hooks are prefixed with `use` (e.g. `useScrollLock`) and live in `src/hooks/` (create it when the first one is needed).
 - UI components stay pure: no hardcoded copy, no data fetching, primitive/serialisable props only.
+- Server actions return `FormResult` (`@/types`): `{ ok: true }` or `{ ok: false, error }`. Never report success for something that did not happen. Forms catch failures and show `content.errorMessage` (data-driven); the placeholder actions currently return `not_connected` until the API is wired.
+- Endless decorative motion uses CSS keyframes (tailwind.config.ts `animate-decor-*`, with `motion-reduce:animate-none`), not framer `repeat: Infinity`. Never use element-targeted `useScroll({ target })` (breaks under Next's hidden-route preservation).
 - Tests: every new molecule/organism gets a test in a sibling `__tests__/` folder (e.g. `components/molecules/__tests__/PlanCard.test.tsx`) — success path + edge cases. Setup is in `src/test/setup.ts`.
 - **Never edit generated/build output:** `.next/`, `dist/`, `node_modules/`. (Delete `.next` only to clear a stale dev cache.)
 
@@ -139,4 +141,4 @@ framer-motion, lucide-react, clsx, tailwind-merge, class-variance-authority, rea
 - [x] Auth pages: /login /sign-up /forgot-password (UI + validation; actions are placeholders, Google button is a stub)
 - [ ] Nav targets not built: /demo (Portfolio tab removed on request)
 - [ ] Client portal, designer app, admin
-- [ ] Tests for atoms/organisms
+- [x] Tests: schemas + AuthForm, ContactForm, PlanSwitcher, FaqEntry — add more with each new molecule/organism

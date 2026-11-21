@@ -24,7 +24,7 @@ export function AuthFormContainer({
   return (
     <AuthForm
       content={content}
-      schema={f.schema as never}
+      schema={f.schema}
       initialValues={f.initialValues}
       onSubmit={f.action}
     />

@@ -20,6 +20,7 @@ export const contactContent: ContactContent = {
     title: "Write to us",
     submitLabel: "Send message",
     successMessage: "Thanks — a real person will reply within one working day.",
+    errorMessage: "We could not send your message. Please try again.",
     fields: [
       { name: "name", label: "Your name", type: "text", half: true, placeholder: "Ayla Rahman" },
       {

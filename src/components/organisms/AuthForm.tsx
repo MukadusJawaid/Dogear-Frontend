@@ -9,14 +9,14 @@ import type { z } from "zod";
 import { Button } from "@/components/atoms";
 import { AuthField } from "@/components/molecules";
 import { cn } from "@/lib/cn";
-import type { AuthContent } from "@/types";
+import type { AuthContent, FormResult, FormValues } from "@/types";
 
-type Values = Record<string, string>;
+type Values = FormValues;
 type Props = {
   content: AuthContent;
   schema: z.ZodType<Values, Values>;
   initialValues: Values;
-  onSubmit: (values: Values) => Promise<{ ok: boolean }>;
+  onSubmit: (values: Values) => Promise<FormResult>;
 };
 
 export function AuthForm({ content, schema, initialValues, onSubmit }: Props) {
@@ -25,18 +25,28 @@ export function AuthForm({ content, schema, initialValues, onSubmit }: Props) {
     handleSubmit,
     control,
     reset,
+    setError,
+    clearErrors,
     formState: { errors, isSubmitting },
-  } = useForm<Values>({ resolver: zodResolver(schema as never), defaultValues: initialValues });
+  } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: initialValues });
 
   const length = (useWatch({ control, name: "password" }) ?? "").length;
   const strength = Math.min(4, Math.ceil(length / 3));
 
   async function submit(values: Values) {
-    const res = await onSubmit(values);
-    if (res.ok) {
-      toast.success(content.successMessage);
-      reset(initialValues);
+    clearErrors("root");
+    try {
+      const res = await onSubmit(values);
+      if (res.ok) {
+        toast.success(content.successMessage);
+        reset(initialValues);
+        return;
+      }
+    } catch {
+      // network / server failure: fall through to the shared error message below
     }
+    setError("root", { message: content.errorMessage });
+    toast.error(content.errorMessage);
   }
 
   return (
@@ -64,6 +74,11 @@ export function AuthForm({ content, schema, initialValues, onSubmit }: Props) {
           </div>
           <span className="text-ink-muted text-caption">{content.strengthHint}</span>
         </div>
+      )}
+      {errors.root?.message && (
+        <p role="alert" className="text-amber text-body-sm">
+          {errors.root.message}
+        </p>
       )}
       <Button type="submit" disabled={isSubmitting} size="lg" className="h-[50px] w-full">
         {content.submitLabel}

@@ -9,14 +9,14 @@ import type { z } from "zod";
 import { Button, Heading } from "@/components/atoms";
 import { FormField } from "@/components/molecules";
 import { cn } from "@/lib/cn";
-import type { ContactFormContent } from "@/types/content";
+import type { ContactFormContent, FormResult, FormValues } from "@/types";
 
-type Values = Record<string, string>;
+type Values = FormValues;
 type Props = {
   content: ContactFormContent;
   schema: z.ZodType<Values, Values>;
   defaultValues?: Values;
-  onSubmit: (values: Values) => Promise<{ ok: boolean }>;
+  onSubmit: (values: Values) => Promise<FormResult>;
 };
 
 export function ContactForm({ content, schema, defaultValues, onSubmit }: Props) {
@@ -26,15 +26,25 @@ export function ContactForm({ content, schema, defaultValues, onSubmit }: Props)
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
-  } = useForm<Values>({ resolver: zodResolver(schema as never), defaultValues });
+    setError,
+    clearErrors,
+  } = useForm<Values>({ resolver: zodResolver(schema), defaultValues });
 
   async function submit(values: Values) {
-    const res = await onSubmit(values);
-    if (res.ok) {
-      setDone(true);
-      reset(defaultValues);
-      toast.success(content.successMessage);
+    clearErrors("root");
+    try {
+      const res = await onSubmit(values);
+      if (res.ok) {
+        setDone(true);
+        reset(defaultValues);
+        toast.success(content.successMessage);
+        return;
+      }
+    } catch {
+      // network / server failure: fall through to the shared error message below
     }
+    setError("root", { message: content.errorMessage });
+    toast.error(content.errorMessage);
   }
 
   return (
@@ -61,6 +71,11 @@ export function ContactForm({ content, schema, defaultValues, onSubmit }: Props)
               />
             </div>
           ))}
+          {errors.root?.message && (
+            <p role="alert" className="text-amber text-body-sm col-span-2">
+              {errors.root.message}
+            </p>
+          )}
           <div className="col-span-2">
             <Button type="submit" disabled={isSubmitting} size="lg" className="h-12 pr-2 pl-6">
               {content.submitLabel}

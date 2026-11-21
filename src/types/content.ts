@@ -8,6 +8,8 @@ export type SiteContent = {
   brand: { name: string; href: string };
   nav: NavLink[];
   headerActions: Action[];
+  /** Small link in the header for invited clients, e.g. "Are you a client?". */
+  clientLink?: NavLink;
   cta: { title: string; actions: Action[] };
   backToTopLabel: string;
   footer: {
@@ -153,6 +155,8 @@ export type ContactFormContent = {
   fields: FormFieldContent[];
   submitLabel: string;
   successMessage: string;
+  /** Shown when the message could not be sent. */
+  errorMessage: string;
 };
 
 export type TourStep = {
