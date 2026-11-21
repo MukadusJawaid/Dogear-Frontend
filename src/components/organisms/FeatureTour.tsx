@@ -38,6 +38,8 @@ export function FeatureTour({
               <button
                 key={s.tab}
                 role="tab"
+                id={`tour-tab-${n}`}
+                aria-controls="tour-panel"
                 aria-selected={n === i}
                 onClick={() => setI(n)}
                 className={cn(
@@ -68,7 +70,12 @@ export function FeatureTour({
         <Reveal y={40}>
           <div className="mx-auto max-w-[1040px]">
             <BrowserFrame url={url} version={step.tab} status={livePreview}>
-              <div className="grid lg:grid-cols-[1.45fr_1fr]">
+              <div
+                role="tabpanel"
+                id="tour-panel"
+                aria-labelledby={`tour-tab-${i}`}
+                className="grid lg:grid-cols-[1.45fr_1fr]"
+              >
                 <div className="relative">
                   <motion.span
                     key={`bar-${i}`}

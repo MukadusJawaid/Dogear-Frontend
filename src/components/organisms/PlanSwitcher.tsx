@@ -21,11 +21,17 @@ export function PlanSwitcher({ heading, plans, features, proTag }: PlanSwitchCon
       <Container className="relative space-y-10">
         <SectionHeader {...heading} />
         <Reveal className="flex justify-center">
-          <div role="tablist" className="border-line bg-surface flex rounded-full border p-1">
+          <div
+            role="tablist"
+            aria-label={heading.title.replace("\n", " ")}
+            className="border-line bg-surface flex rounded-full border p-1"
+          >
             {plans.map((p) => (
               <button
                 key={p.id}
                 role="tab"
+                id={`plan-tab-${p.id}`}
+                aria-controls="plan-panel"
                 aria-selected={p.id === id}
                 onClick={() => setId(p.id)}
                 className={cn(
@@ -46,7 +52,12 @@ export function PlanSwitcher({ heading, plans, features, proTag }: PlanSwitchCon
           </div>
         </Reveal>
         <Reveal y={40}>
-          <div className="border-line bg-surface-2 mx-auto grid max-w-[880px] overflow-hidden rounded-3xl border lg:grid-cols-[0.9fr_1.5fr]">
+          <div
+            role="tabpanel"
+            id="plan-panel"
+            aria-labelledby={`plan-tab-${id}`}
+            className="border-line bg-surface-2 mx-auto grid max-w-[880px] overflow-hidden rounded-3xl border lg:grid-cols-[0.9fr_1.5fr]"
+          >
             <div className="bg-surface-3 relative p-8">
               <AnimatePresence mode="wait">
                 <motion.div

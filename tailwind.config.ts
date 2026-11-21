@@ -94,6 +94,18 @@ const config: Config = {
       maxWidth: { site: "1120px" },
       boxShadow: { frame: v("dg-shadow-frame") },
       keyframes: {
+        "decor-drift": {
+          "0%, 100%": { transform: "translateX(0) scale(1)" },
+          "50%": { transform: "translateX(10px) scale(1.04)" },
+        },
+        "decor-card": {
+          "0%, 100%": { transform: "translateY(0) rotate(-8deg)" },
+          "50%": { transform: "translateY(-10px) rotate(-5deg)" },
+        },
+        "decor-paper": {
+          "0%, 100%": { transform: "translateY(0) rotate(-6deg)" },
+          "50%": { transform: "translateY(-8px) rotate(-3deg)" },
+        },
         "fade-in": { from: { opacity: "0" }, to: { opacity: "1" } },
         "accordion-down": {
           from: { height: "0" },
@@ -105,6 +117,9 @@ const config: Config = {
         },
       },
       animation: {
+        "decor-drift": "decor-drift 7s ease-in-out infinite",
+        "decor-card": "decor-card 6s ease-in-out infinite",
+        "decor-paper": "decor-paper 7s ease-in-out infinite",
         "fade-in": "fade-in 0.35s ease-out",
         "accordion-down": "accordion-down 0.3s cubic-bezier(0.22,1,0.36,1)",
         "accordion-up": "accordion-up 0.25s cubic-bezier(0.22,1,0.36,1)",
