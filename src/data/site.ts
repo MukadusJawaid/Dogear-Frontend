@@ -8,6 +8,7 @@ export const siteContent: SiteContent = {
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
+  clientLink: { label: "Are you a client?", href: "/login" },
   headerActions: [
     { label: "Log in", href: "/login", variant: "ghost" },
     { label: "Start free", href: "/sign-up", variant: "primary" },

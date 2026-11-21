@@ -22,7 +22,12 @@ export function PublicLayout({ site, children }: Props) {
         className="pointer-events-none absolute inset-x-0 top-0 h-[900px] bg-[radial-gradient(900px_420px_at_50%_-80px,rgb(255_180_84/0.1),transparent_70%),radial-gradient(rgb(255_255_255/0.05)_1px,transparent_1.5px)] [background-size:auto,28px_28px]"
       />
       <ScrollProgress />
-      <SiteHeader brand={site.brand} nav={site.nav} headerActions={site.headerActions} />
+      <SiteHeader
+        brand={site.brand}
+        nav={site.nav}
+        headerActions={site.headerActions}
+        clientLink={site.clientLink}
+      />
       <main className="relative flex-1">
         {children}
         <CtaBanner {...site.cta} />

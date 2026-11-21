@@ -7,7 +7,7 @@ import type { AuthPanelContent } from "@/types";
 /** Shared shell for login / sign-up / forgot-password: illustration panel (left) + page content (right). */
 export function AuthLayout({ panel, children }: { panel: AuthPanelContent; children: ReactNode }) {
   return (
-    <div className="bg-canvas text-ink grid h-dvh grid-rows-1 overflow-hidden lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:p-4">
+    <div className="bg-canvas text-ink grid h-dvh grid-rows-1 overflow-hidden lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:p-4">
       <aside className="border-line bg-surface relative hidden h-full flex-col overflow-hidden rounded-[28px] border lg:flex">
         <div className="relative min-h-0 flex-1">
           <AuthIllustration />
