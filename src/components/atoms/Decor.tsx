@@ -12,6 +12,7 @@ const fadeTransition = { opacity: { duration: 0.9 } };
 
 /**
  * Purely decorative background shape. Fades in with its section and drifts gently.
+ * Hidden below lg: on tablet/phone the content fills the width and shapes would overlap text.
  * (No scroll-linked parallax: element-targeted useScroll was fragile under Next's hidden-route
  * preservation and cost one scroll tracker per shape.) Position/size it with className.
  */
@@ -28,7 +29,7 @@ export function Decor({ kind, className, float = true }: Props) {
         aria-hidden
         {...fade}
         transition={fadeTransition}
-        className={cn("pointer-events-none absolute", className)}
+        className={cn("pointer-events-none absolute hidden lg:block", className)}
       >
         {kind === "card" ? (
           <motion.span
@@ -68,7 +69,7 @@ export function Decor({ kind, className, float = true }: Props) {
       {...fade}
       animate={float ? { x: [0, 10, 0], scale: [1, 1.04, 1] } : undefined}
       transition={{ default: bobTransition, ...fadeTransition }}
-      className={cn("pointer-events-none absolute", look, className)}
+      className={cn("pointer-events-none absolute hidden lg:block", look, className)}
     />
   );
 }

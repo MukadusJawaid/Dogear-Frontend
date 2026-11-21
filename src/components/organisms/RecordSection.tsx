@@ -13,7 +13,7 @@ export function RecordSection({
   return (
     <Section tone="grid">
       <Decor kind="dots" className="top-24 left-8" />
-      <span className="absolute top-20 right-28 scale-75">
+      <span className="absolute top-20 right-28 hidden scale-75 lg:block">
         <Pin n={2} />
       </span>
       <Container className="relative space-y-14">
