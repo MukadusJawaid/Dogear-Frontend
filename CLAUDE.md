@@ -120,7 +120,11 @@ Tokens in `src/lib/motion.ts` (ease, spring, viewport). `MotionProvider` (in lay
 - Format with Prettier (`npm run format`, tailwind plugin sorts classes).
 - Custom hooks are prefixed with `use` (e.g. `useScrollLock`) and live in `src/hooks/` (create it when the first one is needed).
 - UI components stay pure: no hardcoded copy, no data fetching, primitive/serialisable props only.
-- Server actions return `FormResult` (`@/types`): `{ ok: true }` or `{ ok: false, error }`. Never report success for something that did not happen. Forms catch failures and show `content.errorMessage` (data-driven); the placeholder actions currently return `not_connected` until the API is wired.
+- **Auth talks to the API from the BROWSER** (`src/forms/auth/actions.ts`, plain client functions, not server actions): tokens are httpOnly cookies on the API's domain, so every call uses `credentials: "include"` via `lib/api.ts` (`apiFetch`/`postJson`: 401 → one `/auth/refresh` → retry → else `/login`; no timeout, free hosting cold-starts). Never read/store tokens. Logged-in check = `useSession()` (`hooks/`) / `lib/auth.ts getSession()` → `GET /auth/me`; no server-side guards (server code can't see the cookies). Post-login route = `lib/routes.ts homeRouteFor(user)` (role/permission-based later). `NEXT_PUBLIC_API_URL` in `.env.local` / Vercel (see `.env.example`).
+- **Toasts** (sonner) are mounted once in the root layout via `AppToaster`: top right. Buttons show progress with `<Button loading loadingText="…">` (spinner + animated dots); put the wording in `src/data`.
+- **Passwords**: `lib/password.ts` holds the rules (8+ chars, at least 3 of lower/upper/number/symbol), the strength level and `generatePassword()` (crypto-random; call from event handlers only). Sign-up shows `PasswordHelp` (meter, live checklist, "Suggest a strong password").
+- **Onboarding**: after sign-up/login, a user whose `role` is null goes to `/onboarding` (`homeRouteFor`), picks a role from `GET /onboarding/roles` and `POST /onboarding/role`; the dashboard sends role-less users there too.
+- Server actions (contact form) return `FormResult` (`@/types`): `{ ok: true }` or `{ ok: false, error }`. Never report success for something that did not happen. Forms catch failures and show `content.errorMessage` (data-driven); the placeholder actions currently return `not_connected` until the API is wired.
 - Endless decorative motion uses CSS keyframes (tailwind.config.ts `animate-decor-*`, with `motion-reduce:animate-none`), not framer `repeat: Infinity`. Never use element-targeted `useScroll({ target })` (breaks under Next's hidden-route preservation).
 - Tests: every new molecule/organism gets a test in a sibling `__tests__/` folder (e.g. `components/molecules/__tests__/PlanCard.test.tsx`) — success path + edge cases. Setup is in `src/test/setup.ts`.
 - **Never edit generated/build output:** `.next/`, `dist/`, `node_modules/`. (Delete `.next` only to clear a stale dev cache.)
@@ -140,5 +144,7 @@ framer-motion, lucide-react, clsx, tailwind-merge, class-variance-authority, rea
 - [ ] Tablet/mobile pass (mobile nav menu, swipe for proof cards — carousel intentionally removed on desktop)
 - [x] Auth pages: /login /sign-up /forgot-password (UI + validation; actions are placeholders, Google button is a stub)
 - [ ] Nav targets not built: /demo (Portfolio tab removed on request)
-- [ ] Client portal, designer app, admin
+- [x] Google sign-in: the "Continue with Google" button is a plain link to `{NEXT_PUBLIC_API_URL}/auth/google` (API handles OAuth, redirects to `/dashboard` or `/login?error=google`)
+- [x] Admin dashboard lives in its own repo/folder `../dogear-admin` (server-side API calls, see its CLAUDE.md)
+- [ ] Client portal, designer app
 - [x] Tests: schemas + AuthForm, ContactForm, PlanSwitcher, FaqEntry — add more with each new molecule/organism
