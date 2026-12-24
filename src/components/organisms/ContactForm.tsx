@@ -77,7 +77,13 @@ export function ContactForm({ content, schema, defaultValues, onSubmit }: Props)
             </p>
           )}
           <div className="col-span-2">
-            <Button type="submit" disabled={isSubmitting} size="lg" className="h-12 pr-2 pl-6">
+            <Button
+              type="submit"
+              loading={isSubmitting}
+              loadingText={content.submittingLabel}
+              size="lg"
+              className="h-12 pr-2 pl-6"
+            >
               {content.submitLabel}
               <span className="bg-canvas text-amber grid size-8 place-items-center rounded-full">
                 <ArrowRight aria-hidden className="size-4" />

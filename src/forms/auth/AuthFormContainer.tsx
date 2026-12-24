@@ -1,9 +1,11 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { AuthForm } from "@/components/organisms";
 import { forgotInitialValues, loginInitialValues, signUpInitialValues } from "@/initial-values";
 import { forgotSchema, loginSchema, signUpSchema } from "@/schemas";
-import type { AuthContent } from "@/types";
+import type { AuthContent, FormValues } from "@/types";
+import { GoogleErrorNotice } from "./GoogleErrorNotice";
 import { forgotAction, loginAction, signUpAction } from "./actions";
 
 const forms = {
@@ -21,12 +23,24 @@ export function AuthFormContainer({
   content: AuthContent;
 }) {
   const f = forms[kind];
+  const router = useRouter();
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "");
+  const googleHref = apiUrl ? `${apiUrl}/auth/google` : undefined;
+
+  async function submit(values: FormValues) {
+    const res = await f.action(values);
+    if (res.ok && res.redirectTo) router.push(res.redirectTo);
+    return res;
+  }
+
   return (
     <AuthForm
       content={content}
       schema={f.schema}
       initialValues={f.initialValues}
-      onSubmit={f.action}
+      onSubmit={submit}
+      googleHref={googleHref}
+      notice={<GoogleErrorNotice message={content.googleErrorMessage} />}
     />
   );
 }

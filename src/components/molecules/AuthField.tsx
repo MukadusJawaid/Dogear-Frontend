@@ -8,7 +8,12 @@ import type { AuthFieldContent } from "@/types";
 
 const icons = { user: User, mail: Mail, lock: Lock };
 
-type Props = AuthFieldContent & { registration: UseFormRegisterReturn; error?: string };
+type Props = AuthFieldContent & {
+  registration: UseFormRegisterReturn;
+  error?: string;
+  /** Bump this number to show the password (e.g. after a suggestion was filled in). */
+  revealToken?: number;
+};
 
 export function AuthField({
   label,
@@ -20,8 +25,15 @@ export function AuthField({
   toggle,
   registration,
   error,
+  revealToken = 0,
 }: Props) {
   const [shown, setShown] = useState(false);
+  const [seenToken, setSeenToken] = useState(revealToken);
+  if (revealToken !== seenToken) {
+    // A new token means "show it now": adjust state during render, no effect needed.
+    setSeenToken(revealToken);
+    setShown(true);
+  }
   const Icon = icons[icon];
   const id = registration.name;
   return (

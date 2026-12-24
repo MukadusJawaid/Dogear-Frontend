@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Toaster } from "sonner";
 import { Logo } from "@/components/atoms";
 import { AuthIllustration } from "@/components/molecules";
 import type { AuthPanelContent } from "@/types";
@@ -7,7 +6,7 @@ import type { AuthPanelContent } from "@/types";
 /** Shared shell for login / sign-up / forgot-password: illustration panel (left) + page content (right). */
 export function AuthLayout({ panel, children }: { panel: AuthPanelContent; children: ReactNode }) {
   return (
-    <div className="bg-canvas text-ink grid h-dvh grid-rows-1 overflow-hidden lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:p-4">
+    <div className="bg-canvas text-ink grid h-dvh grid-rows-1 overflow-hidden lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:p-4">
       <aside className="border-line bg-surface relative hidden h-full flex-col overflow-hidden rounded-[28px] border lg:flex">
         <div className="relative min-h-0 flex-1">
           <AuthIllustration />
@@ -16,8 +15,8 @@ export function AuthLayout({ panel, children }: { panel: AuthPanelContent; child
           </span>
         </div>
         <div className="border-line border-t px-12 py-7">
-          <h2 className="font-display text-h2 max-w-md font-bold">{panel.title}</h2>
-          <p className="text-ink-muted text-body-lg mt-3 max-w-md">{panel.description}</p>
+          <h2 className="font-display text-h2 font-bold text-balance">{panel.title}</h2>
+          <p className="text-ink-muted text-body-lg mt-3">{panel.description}</p>
         </div>
       </aside>
       <main className="relative flex min-h-0 flex-col overflow-y-auto px-6 py-6 lg:px-10">
@@ -26,7 +25,6 @@ export function AuthLayout({ panel, children }: { panel: AuthPanelContent; child
         </div>
         {children}
       </main>
-      <Toaster theme="dark" />
     </div>
   );
 }

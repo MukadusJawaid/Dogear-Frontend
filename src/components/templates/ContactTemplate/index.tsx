@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Toaster } from "sonner";
 import { ContactSection, Hero, StepsSection } from "@/components/organisms";
 import type { ContactContent } from "@/types";
 
@@ -15,7 +14,6 @@ export function ContactTemplate({ content: c, form }: Props) {
       <Hero {...c.hero} />
       <ContactSection form={form} info={c.info} />
       <StepsSection {...c.steps} />
-      <Toaster theme="dark" />
     </>
   );
 }

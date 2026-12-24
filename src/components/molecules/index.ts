@@ -23,3 +23,4 @@ export * from "./AuthField";
 export * from "./AuthIllustration";
 export * from "./AuthNote";
 export * from "./AuthTabs";
+export * from "./PasswordHelp";

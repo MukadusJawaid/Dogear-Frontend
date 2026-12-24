@@ -12,12 +12,23 @@ describe("loginSchema", () => {
 });
 
 describe("signUpSchema", () => {
-  const ok = { name: "Ayla", email: "ayla@example.com", password: "12345678" };
+  const ok = { name: "Ayla", email: "ayla@example.com", password: "Longenough1!" };
   it("accepts valid values", () => {
     expect(signUpSchema.safeParse(ok).success).toBe(true);
   });
   it("rejects a password shorter than 8 characters (edge: exactly 7)", () => {
     expect(signUpSchema.safeParse({ ...ok, password: "1234567" }).success).toBe(false);
+  });
+
+  it("rejects a long password that mixes fewer than three character kinds", () => {
+    const weak = signUpSchema.safeParse({ ...ok, password: "alllowercaseletters" });
+    expect(weak.success).toBe(false);
+    expect(weak.error?.issues[0].message).toMatch(/upper and lower case/i);
+    expect(signUpSchema.safeParse({ ...ok, password: "12345678901234" }).success).toBe(false);
+  });
+
+  it("accepts three kinds (lower, upper, number) without a symbol", () => {
+    expect(signUpSchema.safeParse({ ...ok, password: "Longenough1" }).success).toBe(true);
   });
   it("rejects a blank or whitespace-only name", () => {
     expect(signUpSchema.safeParse({ ...ok, name: "   " }).success).toBe(false);

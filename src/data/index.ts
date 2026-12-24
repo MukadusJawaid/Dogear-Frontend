@@ -5,3 +5,5 @@ export * from "./features";
 export * from "./home";
 export * from "./pricing";
 export * from "./site";
+export * from "./dashboard";
+export * from "./onboarding";

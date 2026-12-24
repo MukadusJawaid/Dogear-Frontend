@@ -19,6 +19,7 @@ export const contactContent: ContactContent = {
   form: {
     title: "Write to us",
     submitLabel: "Send message",
+    submittingLabel: "Sending your message",
     successMessage: "Thanks — a real person will reply within one working day.",
     errorMessage: "We could not send your message. Please try again.",
     fields: [

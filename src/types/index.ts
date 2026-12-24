@@ -6,3 +6,5 @@ export * from "./features";
 export * from "./forms";
 export * from "./home";
 export * from "./pricing";
+export * from "./dashboard";
+export * from "./onboarding";

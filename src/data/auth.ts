@@ -6,12 +6,6 @@ export const authPanelContent: AuthPanelContent = {
   description: "Pins, threads and approvals, all saved with the time.",
 };
 
-const clientNote = {
-  icon: "link" as const,
-  title: "Are you a client?",
-  text: "Log in with the account you made from your invite. Your projects are waiting.",
-};
-
 export const signUpContent: AuthContent = {
   title: "Create your free account",
   description: "Two projects free. No card needed.",
@@ -47,12 +41,28 @@ export const signUpContent: AuthContent = {
     },
   ],
   strengthHint: "Use 8 or more characters",
+  passwordHelp: {
+    title: "Your password needs",
+    checks: {
+      length: "8 or more characters",
+      lower: "A lowercase letter",
+      upper: "An uppercase letter",
+      number: "A number",
+      symbol: "A symbol, like ! or ?",
+    },
+    strength: { weak: "Weak", fair: "Fair", good: "Good", strong: "Strong" },
+    suggest: "Suggest a strong password",
+    suggested: "We filled in a strong password. Save it somewhere safe before you continue.",
+  },
   submitLabel: "Create account",
+  submittingLabel: "Creating your account",
   successMessage: "Account created. Welcome to Dogear!",
   errorMessage: "We could not create your account. Please try again.",
+  rateLimitedMessage: "Too many attempts, try again in a minute.",
+  wakingMessage: "Waking up the server, this can take up to a minute the first time…",
   divider: "or",
   googleLabel: "Continue with Google",
-  note: clientNote,
+  googleErrorMessage: "Google sign-in did not work. Please try again or use your email.",
 };
 
 export const loginContent: AuthContent = {
@@ -83,11 +93,20 @@ export const loginContent: AuthContent = {
     },
   ],
   submitLabel: "Log in",
+  submittingLabel: "Logging you in",
   successMessage: "Welcome back!",
   errorMessage: "We could not log you in. Check your details and try again.",
+  rateLimitedMessage: "Too many attempts, try again in a minute.",
+  wakingMessage: "Waking up the server, this can take up to a minute the first time…",
   divider: "or",
   googleLabel: "Continue with Google",
-  note: clientNote,
+  googleErrorMessage: "Google sign-in did not work. Please try again or use your email.",
+  note: {
+    icon: "link",
+    title: "Are you a client?",
+    text: "Log in with the account from your invite.",
+    compact: true,
+  },
 };
 
 export const forgotContent: AuthContent = {
@@ -104,8 +123,11 @@ export const forgotContent: AuthContent = {
     },
   ],
   submitLabel: "Send reset link",
+  submittingLabel: "Sending the link",
   successMessage: "Check your inbox for the reset link.",
   errorMessage: "We could not send the reset link. Please try again.",
+  rateLimitedMessage: "Too many attempts, try again in a minute.",
+  wakingMessage: "Waking up the server, this can take up to a minute the first time…",
   secondary: { label: "Back to log in", href: "/login" },
   note: {
     icon: "mail",

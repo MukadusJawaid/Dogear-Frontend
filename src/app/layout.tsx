@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, JetBrains_Mono, Sora } from "next/font/google";
+import { AppToaster } from "@/components/atoms/AppToaster";
 import { MotionProvider } from "@/components/atoms/MotionProvider";
 import "./globals.css";
 
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body suppressHydrationWarning className="flex min-h-full flex-col">
         <MotionProvider>{children}</MotionProvider>
+        <AppToaster />
       </body>
     </html>
   );
